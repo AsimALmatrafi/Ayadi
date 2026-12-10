@@ -1,0 +1,255 @@
+/* =========================================================================
+   Illustration motion. Each drawing has one small action that says what the service does:
+   the plug pulls out, a drop falls, cool air flows, the roller paints, the saw cuts, a spray
+   mists, the drum turns, the tools lift. It plays when its card is pointed at or focused
+   (affordance), and once when a service page opens (attention). Nothing loops on its own.
+   ========================================================================= */
+.cat-art :is(.plug, .drop, .ripple, .roller, .roller-in, .saw, .mist, .drum, .tool, .band),
+.cat-art :is(.air, .sparkle) path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.plug,
+.roller,
+.tool {
+  transition: transform 0.45s var(--ease);
+}
+.ripple,
+.mist {
+  opacity: 0;
+}
+.dust {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.cat-art .band {
+  transform-origin: 50% 100%;
+}
+
+:is(.cat-card:hover, .cat-card:focus-within) .plug {
+  transform: translateX(-8px);
+}
+:is(.cat-card:hover, .cat-card:focus-within) .drop {
+  animation: drip 1s cubic-bezier(0.55, 0, 0.8, 0.3);
+}
+:is(.cat-card:hover, .cat-card:focus-within) .ripple {
+  animation: ripple 0.7s ease-out 0.62s;
+}
+:is(.cat-card:hover, .cat-card:focus-within) .air path {
+  animation: breeze 1.1s ease-in-out 2;
+}
+:is(.cat-card:hover, .cat-card:focus-within) .air path:nth-child(2) {
+  animation-delay: 0.12s;
+}
+:is(.cat-card:hover, .cat-card:focus-within) .air path:nth-child(3) {
+  animation-delay: 0.24s;
+}
+:is(.cat-card:hover, .cat-card:focus-within) .roller {
+  transform: translateY(-5px) rotate(-2deg);
+}
+:is(.cat-card:hover, .cat-card:focus-within) .saw {
+  animation: saw 0.5s var(--ease-io) 2;
+}
+:is(.cat-card:hover, .cat-card:focus-within) .dust {
+  opacity: 1;
+}
+:is(.cat-card:hover, .cat-card:focus-within) .mist {
+  animation: puff 0.9s ease-out;
+}
+:is(.cat-card:hover, .cat-card:focus-within) .sparkle path {
+  animation: twinkle 0.8s var(--ease-io) 2;
+}
+:is(.cat-card:hover, .cat-card:focus-within) .sparkle path:nth-child(2) {
+  animation-delay: 0.2s;
+}
+:is(.cat-card:hover, .cat-card:focus-within) .drum {
+  animation: spin 1.2s var(--ease-io);
+}
+:is(.cat-card:hover, .cat-card:focus-within) .tool-a {
+  transform: translateY(-7px);
+}
+:is(.cat-card:hover, .cat-card:focus-within) .tool-b {
+  transform: translateY(-5px);
+  transition-delay: 0.08s;
+}
+
+/* the painting card paints its wall when the grid first appears */
+.play .cat-art .band,
+.band-art .cat-art .band {
+  animation: paintUp 1.1s var(--ease) 0.55s backwards;
+}
+.play .cat-art .roller-in,
+.band-art .cat-art .roller-in {
+  animation: rideUp 1.1s var(--ease) 0.55s backwards;
+}
+
+/* a service page opens with its drawing doing its one action, once */
+.band-art .drop {
+  animation: drip 1s cubic-bezier(0.55, 0, 0.8, 0.3) 0.6s backwards;
+}
+.band-art .ripple {
+  animation: ripple 0.7s ease-out 1.2s;
+}
+.band-art .plug {
+  animation: plugOut 1.2s var(--ease) 0.5s;
+}
+.band-art .air path {
+  animation: breeze 1.1s ease-in-out 0.5s 2;
+}
+.band-art .air path:nth-child(2) {
+  animation-delay: 0.62s;
+}
+.band-art .air path:nth-child(3) {
+  animation-delay: 0.74s;
+}
+.band-art .saw {
+  animation: saw 0.5s var(--ease-io) 0.5s 2;
+}
+.band-art .mist {
+  animation: puff 0.9s ease-out 0.5s;
+}
+.band-art .sparkle path {
+  animation: twinkle 0.8s var(--ease-io) 0.6s 2;
+}
+.band-art .drum {
+  animation: spin 1.2s var(--ease-io) 0.5s;
+}
+.band-art .tool-a {
+  animation: lift 0.9s var(--ease) 0.5s;
+}
+.band-art .tool-b {
+  animation: lift 0.9s var(--ease) 0.6s;
+}
+
+@keyframes drip {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  65% {
+    transform: translateY(24px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(27px);
+    opacity: 0;
+  }
+}
+@keyframes ripple {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+@keyframes breeze {
+  50% {
+    transform: translateY(8px);
+    opacity: 0.35;
+  }
+}
+@keyframes paintUp {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes rideUp {
+  from {
+    transform: translateY(66px);
+  }
+}
+@keyframes saw {
+  50% {
+    transform: translateX(-12px);
+  }
+}
+@keyframes puff {
+  0% {
+    opacity: 0;
+    transform: translateX(10px) scale(0.4);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-8px) scale(1.3);
+  }
+}
+@keyframes twinkle {
+  50% {
+    transform: scale(0.5) rotate(20deg);
+    opacity: 0.4;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes plugOut {
+  40%,
+  60% {
+    transform: translateX(-8px);
+  }
+}
+@keyframes lift {
+  45% {
+    transform: translateY(-7px);
+  }
+}
+
+/* empty-state door swings a little when it appears */
+.empty-door .door-leaf {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: doorOpen 1s var(--ease) 0.3s backwards;
+}
+@keyframes doorOpen {
+  from {
+    transform: scaleX(1.55);
+  }
+}
+.empty-art {
+  animation: rise 0.6s var(--ease) backwards;
+}
+
+/* ---------- the logo, once per visit (feedback that the app is ready; continuity with the brand story) ----------
+   The door lights first, the ridges spread out from it like a touch, and the roof settles over them. */
+.mark.intro .mark-door,
+.mark.intro .mark-ridge,
+.mark.intro .mark-roof {
+  transform-box: view-box;
+  transform-origin: 24px 39.5px;
+}
+.mark.intro .mark-door {
+  animation: markDoor 0.3s var(--ease) both;
+}
+.mark.intro .mark-ridge {
+  animation: markRidge 0.32s var(--ease) both;
+  animation-delay: calc(0.12s + var(--i) * 0.06s);
+}
+.mark.intro .mark-roof {
+  animation: markRoof 0.34s var(--ease) both 0.36s;
+}
+@keyframes markDoor {
+  from {
+    opacity: 0;
+    transform: scaleY(0.4);
+  }
+}
+@keyframes markRidge {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+@keyframes markRoof {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}

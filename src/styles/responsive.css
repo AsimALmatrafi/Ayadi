@@ -1,0 +1,512 @@
+/* =========================================================================
+   Responsive layout. Desktop first; the phone layout moves navigation to a bottom tab bar
+   (thumb reach, Fitts' law) and keeps every touch target at 44px or more.
+   ========================================================================= */
+@media (max-width: 1100px) {
+  .cat-grid {
+    gap: 16px;
+  }
+  .cat-body {
+    padding: 16px;
+  }
+  .pro-card {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .hero-visual {
+    max-width: 560px;
+  }
+  .band-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+    gap: 32px;
+  }
+  .cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .section-head.with-pattern {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .section-head .brand-pattern {
+    display: none;
+  }
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "card" "main";
+    gap: 32px;
+  }
+  .book-card {
+    position: static;
+  }
+  .how-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .how-phone {
+    display: none;
+  }
+  .how-steps {
+    gap: 0;
+    padding-block: 0;
+  }
+  .how-steps li,
+  .how-steps li.active {
+    padding: 32px 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+  }
+  .how-steps li + li {
+    border-top: 1px solid var(--line);
+  }
+  .how-steps .phone.mini {
+    display: block;
+    grid-column: 2;
+    width: 240px;
+    margin-top: 16px;
+  }
+  .how-steps .phone.mini .screen {
+    transition: none;
+  }
+  .trust {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .urgent-band {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .urgent-band .button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --header: 60px;
+    --tabbar: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+  .container {
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  .mobile-only {
+    display: flex;
+  }
+  h1 {
+    font-size: var(--t28);
+  }
+  .lead {
+    font-size: var(--t17);
+  }
+  .section {
+    padding-block: 64px;
+  }
+  .section-title {
+    font-size: var(--t28);
+  }
+  .page {
+    padding-block: 24px 72px;
+  }
+  .panel {
+    padding: 20px;
+  }
+  .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* header: brand, order, theme and language stay; the sections move to the tab bar */
+  .header-row {
+    gap: 8px;
+  }
+  .site-header[data-scrolled] .header-row {
+    height: 56px;
+  }
+  .top-nav {
+    display: none;
+  }
+  .header-tools {
+    margin-inline-start: auto;
+    gap: 6px;
+  }
+  .order-link,
+  .theme-toggle {
+    display: none !important;
+  }
+  .lang-toggle {
+    padding: 0 12px;
+  }
+  .mark {
+    width: 36px;
+    height: 30px;
+  }
+  .wordmark,
+  .site-header[data-scrolled] .wordmark {
+    font-size: 24px;
+  }
+  .tab-bar {
+    position: fixed;
+    z-index: 40;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: var(--tabbar);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    background: var(--header-bg);
+    backdrop-filter: saturate(160%) blur(16px);
+    -webkit-backdrop-filter: saturate(160%) blur(16px);
+    border-top: 1px solid var(--line);
+  }
+  .tab-bar a {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 2px;
+    min-height: 56px;
+    font-size: var(--t12);
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .tab-bar a.active {
+    color: var(--teal);
+    font-weight: 600;
+  }
+  .tab-icon {
+    position: relative;
+  }
+  .tab-count {
+    position: absolute;
+    top: -6px;
+    inset-inline-end: -12px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--pill);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: var(--t12);
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+    border: 2px solid var(--bg);
+    box-sizing: content-box;
+    animation: bump 0.45s var(--spring);
+  }
+  .tab-badge {
+    position: absolute;
+    top: -2px;
+    inset-inline-end: -6px;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--pill);
+    background: var(--amber);
+    border: 2px solid var(--bg);
+  }
+
+  /* bands: one column; the drawing becomes a small tile between the breadcrumbs and the title */
+  .band {
+    padding-block: 24px 28px;
+  }
+  .band-grid,
+  .band-compact .band-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .band-text {
+    display: contents;
+  }
+  .band-text > * {
+    order: 2;
+    max-width: 100%;
+  }
+  .band-text > .breadcrumbs {
+    order: 0;
+    margin-bottom: 0;
+  }
+  .band-art,
+  .band-compact .band-art {
+    order: 1;
+    width: 88px;
+    max-width: 88px;
+    justify-self: start;
+  }
+  .band-text > h1,
+  .band-compact .band-text > h1 {
+    font-size: var(--t28);
+  }
+  .band-text > .search {
+    align-self: stretch;
+    width: auto;
+  }
+  .band-art-frame {
+    border-start-start-radius: 28px;
+    box-shadow: var(--shadow-1);
+  }
+  .band-profile .band-art,
+  .band-compact:not(.band-svc) .band-art,
+  .band-art:has(.band-mosaic) {
+    display: none;
+  }
+  .band-parallax .band-art {
+    transform: none;
+  }
+  .band-pattern {
+    width: 72%;
+    height: 180px;
+    inset-block: 0 auto;
+  }
+  .facts {
+    display: grid;
+    gap: 10px;
+  }
+
+  /* home */
+  .hero {
+    padding-block: 24px 48px;
+  }
+  .hero h1 {
+    font-size: var(--t40);
+  }
+  .greeting {
+    margin-bottom: 12px;
+  }
+  .search {
+    margin-top: 24px;
+  }
+  .services-section {
+    padding-top: 32px;
+  }
+  .section-head {
+    margin-bottom: 24px;
+  }
+  .cat-grid {
+    gap: 12px;
+  }
+  .cat-body {
+    padding: 12px 14px 14px;
+    gap: 8px;
+  }
+  .cat-short {
+    display: none;
+  }
+  .cat-body .forward {
+    display: none;
+  }
+  .pick {
+    top: 6px;
+    inset-inline-end: 6px;
+    padding-inline: 10px 12px;
+  }
+  .price-list li {
+    padding: 12px 14px;
+  }
+  .urgent-band {
+    padding: 24px;
+    gap: 16px;
+  }
+  .urgent-band h2 {
+    font-size: var(--t22);
+  }
+  .urgent-icon {
+    width: 48px;
+    height: 48px;
+  }
+  .how-section {
+    margin-top: 64px;
+  }
+  .how-grid {
+    margin-top: 16px;
+  }
+  .how-steps li {
+    gap: 4px 16px;
+  }
+  .how-steps h3 {
+    font-size: var(--t22);
+  }
+  .how-steps .phone.mini {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 220px;
+  }
+  .trust li {
+    padding: 24px;
+  }
+
+  /* lists */
+  .list-head {
+    align-items: stretch;
+  }
+  .list-controls {
+    width: 100%;
+  }
+  .list-controls .segmented {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .pro-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px 14px;
+    padding: 16px;
+  }
+  .pro-card > .forward {
+    display: none;
+  }
+  .pro-side {
+    grid-column: 1 / -1;
+    display: grid;
+  }
+  .queue {
+    border-radius: var(--r);
+    padding: 12px 16px;
+  }
+  .job-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* profile */
+  .profile-id .avatar {
+    width: 64px !important;
+    height: 64px !important;
+    font-size: 23px !important;
+  }
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .book-card {
+    border-start-start-radius: var(--r);
+  }
+
+  /* visits, order, bookings */
+  .visit-block {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 12px 14px;
+    padding: 14px;
+  }
+  .visit-side {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    text-align: start;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .visit-list.compact .visit-block {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .booking-card {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 12px 14px;
+    padding: 12px 14px;
+  }
+  .booking-ref,
+  .booking-card > .forward {
+    display: none;
+  }
+  .action-bar {
+    padding: 8px 8px 8px 18px;
+    padding-inline: 18px 8px;
+    gap: 10px;
+  }
+  .action-summary strong {
+    font-size: var(--t17);
+  }
+  .action-bar .button {
+    padding: 0 18px;
+  }
+  .total-row strong {
+    font-size: var(--t22);
+  }
+  .timeline li {
+    font-size: var(--t12);
+  }
+  .help-cta {
+    padding: 24px;
+  }
+
+  /* bars and overlays sit above the tab bar */
+  .dock {
+    bottom: calc(var(--tabbar) + 10px);
+    gap: 8px;
+    padding-inline: 14px 6px;
+  }
+  .dock .text-button {
+    padding: 0 6px;
+  }
+  .toast-region {
+    bottom: calc(var(--tabbar) + 84px);
+  }
+  dialog.sheet {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: var(--r) var(--r) 0 0;
+    max-height: 92dvh;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  dialog.sheet[open] {
+    animation: sheetIn 0.4s var(--ease);
+  }
+  .dialog-body {
+    padding: 20px;
+  }
+  .footer-note {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .site-footer {
+    padding-block: 40px 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  .day {
+    width: 64px;
+  }
+  .time-grid {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  }
+  .hero h1 {
+    font-size: var(--t40);
+  }
+  .search .button {
+    padding: 0 16px;
+  }
+}
+@media (max-width: 359px) {
+  .wordmark {
+    display: none;
+  }
+}
+
+@media (min-width: 761px) {
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+/* ---------- reduced motion: every animation and transition off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
