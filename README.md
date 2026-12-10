@@ -1,6 +1,6 @@
 # Ayadi · أيادي
 
-A bilingual (English / Arabic) home-services booking prototype for **CPIT 354 Human–Computer Interaction**.
+A bilingual (English / Arabic) home-services booking prototype for ** Human–Computer Interaction**.
 People choose what needs fixing (electrical, plumbing, AC, painting, carpentry, cleaning, appliances,
 handyman), pick a verified professional and a time for each, and confirm everything as one order.
 
